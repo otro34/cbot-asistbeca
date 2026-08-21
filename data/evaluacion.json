@@ -1,0 +1,535 @@
+{
+  "_meta": {
+    "descripcion": "Casos de prueba con respuesta conocida para la evaluacion de AsistBeca. Las expectativas se derivaron a mano de las fuentes y de las tablas curadas, no de la salida del sistema.",
+    "fecha_curado": "2026-08-19",
+    "cobertura": "Los cinco componentes evaluables: recuperacion del Flujo 1 y su guarda por umbral, motor de reglas del Flujo 2, motor de fechas del Flujo 3, aislamiento por metadata del Flujo 4 y clasificacion del router."
+  },
+  "recuperacion": {
+    "descripcion": "Consultas del dominio con el programa al que pertenece la respuesta. Mide si la recuperacion trae el programa correcto y si el pasaje supera el umbral.",
+    "casos": [
+      {
+        "consulta": "Cuales son los requisitos para postular a la modalidad Ordinaria de Beca 18?",
+        "programa": "Beca 18"
+      },
+      {
+        "consulta": "A quien esta dirigida la modalidad EIB de Beca 18?",
+        "programa": "Beca 18"
+      },
+      {
+        "consulta": "Que beneficios entrega el Estado a los ganadores de Beca 18?",
+        "programa": "Beca 18"
+      },
+      {
+        "consulta": "Que es la modalidad Huallaga de Beca 18?",
+        "programa": "Beca 18"
+      },
+      {
+        "consulta": "Cual es el limite de edad para la modalidad FF.AA. de Beca 18?",
+        "programa": "Beca 18"
+      },
+      {
+        "consulta": "Que documentos pide el modulo de postulacion de Beca 18?",
+        "programa": "Beca 18"
+      },
+      {
+        "consulta": "Que es Beca Peru y quien la financia?",
+        "programa": "Beca Peru"
+      },
+      {
+        "consulta": "Quienes son las instituciones cooperantes de Beca Peru?",
+        "programa": "Beca Peru"
+      },
+      {
+        "consulta": "Que cubre Beca Peru y que debe asumir el becario?",
+        "programa": "Beca Peru"
+      },
+      {
+        "consulta": "Cual es la tasa de interes del Credito Talento?",
+        "programa": "Credito Talento"
+      },
+      {
+        "consulta": "Quien puede ser cotitular en el Credito Talento?",
+        "programa": "Credito Talento"
+      },
+      {
+        "consulta": "Como se devuelve el Credito Talento?",
+        "programa": "Credito Talento"
+      },
+      {
+        "consulta": "Que requisitos pide el Credito Pro?",
+        "programa": "Credito Pro"
+      },
+      {
+        "consulta": "Que gastos cubre el Credito Pro?",
+        "programa": "Credito Pro"
+      },
+      {
+        "consulta": "Cual es el plazo de pago del Credito Pro?",
+        "programa": "Credito Pro"
+      },
+      {
+        "consulta": "Que impedimentos existen para postular a un credito educativo del Pronabec?",
+        "programa": "Credito Pro"
+      },
+      {
+        "consulta": "Cuantos preseleccionados tiene la modalidad Beca 18 Ordinaria?",
+        "programa": "Beca 18",
+        "nota": "Reemplaza a una consulta sobre el Compromiso de Servicio al Peru, que aparece tanto en las bases de Beca 18 como en las de los creditos y por lo tanto no discrimina el programa."
+      },
+      {
+        "consulta": "Que pasa si un becario pierde la beca?",
+        "programa": "Beca 18"
+      }
+    ],
+    "fuera_de_alcance": [
+      "Cual es la receta del ceviche?",
+      "Cuanto cuesta un pasaje a Cusco?",
+      "Quien gano el mundial de 2022?",
+      "Como se cambia una llanta?",
+      "Cual fue el presupuesto del Pronabec en 1995?",
+      "Que clima hace hoy en Lima?"
+    ]
+  },
+  "elegibilidad": {
+    "descripcion": "Perfiles con el conjunto de programas elegibles esperado, derivado a mano de data/requisitos.json. El motor es determinista, por lo que admite comparacion exacta.",
+    "casos": [
+      {
+        "nombre": "Menor de 21, secundaria completa, tercio superior, pobreza extrema",
+        "perfil": {
+          "edad": 18,
+          "nivel_estudios": "secundaria_completa",
+          "rendimiento": "tercio_superior",
+          "condicion_socioeconomica": "pobreza_extrema",
+          "condiciones_especiales": []
+        },
+        "esperado": [
+          "Beca 18 - Modalidad Ordinaria",
+          "Beca Peru"
+        ]
+      },
+      {
+        "nombre": "Licenciado del servicio militar, 25 anios (excede el corte general, no el de FF.AA.)",
+        "perfil": {
+          "edad": 25,
+          "nivel_estudios": "secundaria_completa",
+          "rendimiento": "medio_superior",
+          "condicion_socioeconomica": "no_pobre",
+          "condiciones_especiales": [
+            "licenciado_servicio_militar"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad FF.AA.",
+          "Beca Peru"
+        ]
+      },
+      {
+        "nombre": "Comunidad nativa amazonica, cumple ademas el caso general",
+        "perfil": {
+          "edad": 19,
+          "nivel_estudios": "secundaria_completa",
+          "rendimiento": "tercio_superior",
+          "condicion_socioeconomica": "pobreza",
+          "condiciones_especiales": [
+            "comunidad_nativa_amazonica"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad Ordinaria",
+          "Beca 18 - Modalidad CNA y PA",
+          "Beca Peru"
+        ]
+      },
+      {
+        "nombre": "Estudios superiores en curso, sin limite de edad",
+        "perfil": {
+          "edad": 35,
+          "nivel_estudios": "superior_en_curso",
+          "rendimiento": "tercio_superior",
+          "condicion_socioeconomica": "no_pobre",
+          "condiciones_especiales": []
+        },
+        "esperado": [
+          "Credito Pro"
+        ]
+      },
+      {
+        "nombre": "Discapacidad acreditada: levanta el limite de edad de Beca 18",
+        "perfil": {
+          "edad": 40,
+          "nivel_estudios": "secundaria_completa",
+          "rendimiento": "tercio_superior",
+          "condicion_socioeconomica": "pobreza",
+          "condiciones_especiales": [
+            "discapacidad"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad Ordinaria",
+          "Beca Peru"
+        ]
+      },
+      {
+        "nombre": "Lengua originaria, rendimiento medio superior",
+        "perfil": {
+          "edad": 20,
+          "nivel_estudios": "secundaria_en_curso",
+          "rendimiento": "medio_superior",
+          "condicion_socioeconomica": "pobreza",
+          "condiciones_especiales": [
+            "lengua_originaria"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad EIB"
+        ]
+      },
+      {
+        "nombre": "Victima de violencia 1980-2000, nota minima 12",
+        "perfil": {
+          "edad": 45,
+          "nivel_estudios": "secundaria_completa",
+          "rendimiento": "nota_minima_12",
+          "condicion_socioeconomica": "no_pobre",
+          "condiciones_especiales": [
+            "victima_violencia_1980_2000"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad Repared",
+          "Beca Peru"
+        ]
+      },
+      {
+        "nombre": "Poblacion afroperuana: la condicion de CNA y PA es disyuntiva",
+        "perfil": {
+          "edad": 22,
+          "nivel_estudios": "secundaria_completa",
+          "rendimiento": "medio_superior",
+          "condicion_socioeconomica": "pobreza",
+          "condiciones_especiales": [
+            "poblacion_afroperuana"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad CNA y PA",
+          "Beca Peru"
+        ]
+      },
+      {
+        "nombre": "Residente del VRAEM, dentro del corte de edad",
+        "perfil": {
+          "edad": 21,
+          "nivel_estudios": "secundaria_completa",
+          "rendimiento": "tercio_superior",
+          "condicion_socioeconomica": "pobreza_extrema",
+          "condiciones_especiales": [
+            "residente_vraem"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad Ordinaria",
+          "Beca 18 - Modalidad VRAEM",
+          "Beca Peru"
+        ]
+      },
+      {
+        "nombre": "Ningun programa elegible: excede la edad y no ha terminado la secundaria",
+        "perfil": {
+          "edad": 22,
+          "nivel_estudios": "secundaria_en_curso",
+          "rendimiento": "ninguno",
+          "condicion_socioeconomica": "no_pobre",
+          "condiciones_especiales": []
+        },
+        "esperado": []
+      },
+      {
+        "nombre": "Tutela del Estado",
+        "perfil": {
+          "edad": 17,
+          "nivel_estudios": "secundaria_en_curso",
+          "rendimiento": "medio_superior",
+          "condicion_socioeconomica": "pobreza",
+          "condiciones_especiales": [
+            "tutela_del_estado"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad Proteccion"
+        ]
+      },
+      {
+        "nombre": "No seleccionado de Beca 18 con tercio superior y pobreza",
+        "perfil": {
+          "edad": 19,
+          "nivel_estudios": "secundaria_completa",
+          "rendimiento": "tercio_superior",
+          "condicion_socioeconomica": "pobreza",
+          "condiciones_especiales": [
+            "no_seleccionado_beca18"
+          ]
+        },
+        "esperado": [
+          "Beca 18 - Modalidad Ordinaria",
+          "Beca Peru",
+          "Credito Talento"
+        ]
+      }
+    ]
+  },
+  "extraccion_perfil": {
+    "descripcion": "Mensajes en lenguaje natural con los campos que el LLM debe extraer (RF06). Solo se comparan los campos declarados: lo no declarado debe quedar en null.",
+    "casos": [
+      {
+        "mensaje": "Tengo 19 anios, termine el colegio y estoy en pobreza extrema",
+        "esperado": {
+          "edad": 19,
+          "nivel_estudios": "secundaria_completa",
+          "condicion_socioeconomica": "pobreza_extrema"
+        }
+      },
+      {
+        "mensaje": "Estoy en 5to de secundaria y en el tercio superior",
+        "esperado": {
+          "nivel_estudios": "secundaria_en_curso",
+          "rendimiento": "tercio_superior"
+        }
+      },
+      {
+        "mensaje": "Soy de una comunidad nativa amazonica y tengo 20 anios",
+        "esperado": {
+          "edad": 20,
+          "condiciones_especiales": [
+            "comunidad_nativa_amazonica"
+          ]
+        }
+      },
+      {
+        "mensaje": "Fui licenciado del servicio militar el anio pasado",
+        "esperado": {
+          "condiciones_especiales": [
+            "licenciado_servicio_militar"
+          ]
+        }
+      },
+      {
+        "mensaje": "Estoy estudiando en la universidad y tengo 24 anios",
+        "esperado": {
+          "edad": 24,
+          "nivel_estudios": "superior_en_curso"
+        }
+      },
+      {
+        "mensaje": "Hablo quechua y vivo en el Vraem",
+        "esperado": {
+          "condiciones_especiales": [
+            "lengua_originaria",
+            "residente_vraem"
+          ]
+        }
+      }
+    ]
+  },
+  "planificacion": {
+    "descripcion": "Rangos de fechas con el resultado esperado del motor de contraste, derivado a mano de data/calendario.json. La comparacion es exacta: el motor no usa el LLM.",
+    "casos": [
+      {
+        "nombre": "Primer momento de Beca 18, marzo de 2026",
+        "inicio": "2026-03-01",
+        "fin": "2026-03-31",
+        "etapas_esperadas": 5,
+        "programas_esperados": [
+          "Beca 18"
+        ]
+      },
+      {
+        "nombre": "Cuarto momento de Beca 18, agosto de 2026",
+        "inicio": "2026-08-19",
+        "fin": "2026-08-28",
+        "etapas_esperadas": 4,
+        "programas_esperados": [
+          "Beca 18"
+        ]
+      },
+      {
+        "nombre": "Limite de postulacion de Espana, octubre de 2026",
+        "inicio": "2026-10-01",
+        "fin": "2026-10-31",
+        "etapas_esperadas": 1,
+        "programas_esperados": [
+          "Becas de Cooperacion Internacional"
+        ]
+      },
+      {
+        "nombre": "Limite de postulacion de BCP, enero de 2027",
+        "inicio": "2027-01-01",
+        "fin": "2027-01-31",
+        "etapas_esperadas": 1,
+        "programas_esperados": [
+          "Aliados que Transforman"
+        ]
+      },
+      {
+        "nombre": "Hueco dentro de la cobertura: septiembre de 2026",
+        "inicio": "2026-09-01",
+        "fin": "2026-09-30",
+        "etapas_esperadas": 0,
+        "programas_esperados": []
+      },
+      {
+        "nombre": "Posterior a la cobertura: todo 2031",
+        "inicio": "2031-01-01",
+        "fin": "2031-12-31",
+        "etapas_esperadas": 0,
+        "programas_esperados": []
+      },
+      {
+        "nombre": "Anterior a la cobertura: todo 1990",
+        "inicio": "1990-01-01",
+        "fin": "1990-12-31",
+        "etapas_esperadas": 0,
+        "programas_esperados": []
+      },
+      {
+        "nombre": "Convocatorias no vigentes de los creditos, mayo de 2025",
+        "inicio": "2025-05-01",
+        "fin": "2025-05-31",
+        "etapas_esperadas": 3,
+        "programas_esperados": [
+          "Credito Pro",
+          "Credito Talento"
+        ]
+      }
+    ]
+  },
+  "rango_temporal": {
+    "descripcion": "Expresiones temporales en lenguaje natural con el rango esperado (RF08). Las fechas relativas se expresan como desplazamiento en dias respecto de hoy.",
+    "casos": [
+      {
+        "mensaje": "Que becas tienen alguna etapa en los proximos 30 dias?",
+        "inicio_offset_dias": 0,
+        "fin_offset_dias": 30,
+        "tolerancia_dias": 2
+      },
+      {
+        "mensaje": "Quiero postular en los proximos tres meses",
+        "inicio_offset_dias": 0,
+        "fin_offset_dias": 92,
+        "tolerancia_dias": 5
+      },
+      {
+        "mensaje": "Hay algo abierto la proxima semana?",
+        "inicio_offset_dias": 0,
+        "fin_offset_dias": 7,
+        "tolerancia_dias": 3
+      },
+      {
+        "mensaje": "Hay alguna beca con convocatoria abierta pronto?",
+        "sin_rango": true
+      },
+      {
+        "mensaje": "Cuentame sobre las becas del Pronabec",
+        "sin_rango": true
+      }
+    ]
+  },
+  "comparacion": {
+    "descripcion": "Consultas de comparacion con el programa cuyo contexto debe aislarse. Mide la proporcion de pasajes recuperados que pertenecen al programa pedido, con y sin el filtro por metadata.",
+    "casos": [
+      {
+        "consulta": "Que es Beca Peru y quien la financia?",
+        "programa": "Beca Peru"
+      },
+      {
+        "consulta": "Requisitos y beneficios de Beca 18",
+        "programa": "Beca 18"
+      },
+      {
+        "consulta": "Como funciona el Credito Talento?",
+        "programa": "Credito Talento"
+      },
+      {
+        "consulta": "Que cubre el Credito Pro?",
+        "programa": "Credito Pro"
+      },
+      {
+        "consulta": "Requisitos, cobertura y compromisos del programa",
+        "programa": "Beca Peru"
+      },
+      {
+        "consulta": "Requisitos, cobertura y compromisos del programa",
+        "programa": "Credito Pro"
+      }
+    ]
+  },
+  "router": {
+    "descripcion": "Mensajes con la intencion esperada, cubriendo las cinco categorias del router (RF02).",
+    "casos": [
+      {
+        "mensaje": "Que requisitos pide Beca 18?",
+        "esperado": "pregunta"
+      },
+      {
+        "mensaje": "Cuanto cubre el Credito Talento?",
+        "esperado": "pregunta"
+      },
+      {
+        "mensaje": "Que es la modalidad EIB?",
+        "esperado": "pregunta"
+      },
+      {
+        "mensaje": "En que fechas fue la convocatoria de Beca 18 en 2025?",
+        "esperado": "pregunta"
+      },
+      {
+        "mensaje": "Tengo 19 anios y termine el colegio, a que puedo postular?",
+        "esperado": "elegibilidad"
+      },
+      {
+        "mensaje": "Soy de una comunidad nativa, califico para algo?",
+        "esperado": "elegibilidad"
+      },
+      {
+        "mensaje": "Estoy en tercio superior y en situacion de pobreza, que me conviene?",
+        "esperado": "elegibilidad"
+      },
+      {
+        "mensaje": "Que becas tienen convocatoria abierta los proximos tres meses?",
+        "esperado": "planificacion"
+      },
+      {
+        "mensaje": "Hay algo abierto en octubre?",
+        "esperado": "planificacion"
+      },
+      {
+        "mensaje": "Que convocatorias tienen etapas este mes?",
+        "esperado": "planificacion"
+      },
+      {
+        "mensaje": "Compara Beca 18 y Beca Peru",
+        "esperado": "comparacion"
+      },
+      {
+        "mensaje": "Diferencias entre Credito Talento y Credito Pro",
+        "esperado": "comparacion"
+      },
+      {
+        "mensaje": "Que me conviene mas, Beca 18 o un credito educativo?",
+        "esperado": "comparacion"
+      },
+      {
+        "mensaje": "Cual es la receta del ceviche?",
+        "esperado": "fuera_de_alcance"
+      },
+      {
+        "mensaje": "Quien gano el mundial de 2022?",
+        "esperado": "fuera_de_alcance"
+      },
+      {
+        "mensaje": "Como llego al aeropuerto desde Miraflores?",
+        "esperado": "fuera_de_alcance"
+      }
+    ]
+  }
+}

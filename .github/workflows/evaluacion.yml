@@ -1,0 +1,59 @@
+name: Evaluacion
+
+# Las metricas deterministas corren en cada cambio de codigo o de datos y no
+# necesitan clave. Las que invocan al modelo de lenguaje corren solo si el
+# repositorio tiene configurado el secret GEMINI_API_KEY.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'asistbeca/**'
+      - 'data/**'
+      - 'scripts/evaluar.py'
+      - 'requirements.txt'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  evaluar:
+    runs-on: ubuntu-latest
+    # El secret se expone como variable de entorno del job: el contexto `secrets`
+    # no esta disponible en la condicion `if` de un paso, pero `env` si.
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # El modelo de embeddings pesa cerca de 470 MB. Cachearlo evita descargarlo
+      # en cada ejecucion.
+      - name: Cachear el modelo de embeddings
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('requirements.txt') }}
+
+      - name: Metricas deterministas
+        run: python scripts/evaluar.py --offline --json resultados-offline.json
+
+      - name: Metricas que invocan al modelo de lenguaje
+        if: env.GEMINI_API_KEY != ''
+        run: python scripts/evaluar.py --json resultados-completos.json
+
+      - name: Publicar el resumen
+        if: always()
+        run: python scripts/resumen_evaluacion.py >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-evaluacion
+          path: resultados-*.json
+          if-no-files-found: ignore

@@ -1,0 +1,12 @@
+chromadb
+llama-index
+llama-index-embeddings-huggingface
+llama-index-llms-google-genai
+llama-index-readers-file
+llama-index-vector-stores-chroma
+pypdf
+nest_asyncio
+python-dotenv
+ipykernel
+jupyter
+streamlit

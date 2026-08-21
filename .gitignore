@@ -1,0 +1,11 @@
+.venv/
+.env
+.DS_Store
+desktop.ini
+__pycache__/
+~$*
+.claude/settings.local.json
+*.zip
+
+# El indice vectorial SI se versiona: la app de Streamlit lo lee ya construido y no
+# indexa al arrancar. Reconstruirlo con scripts/reindexar.py cuando cambie data/.

@@ -1,0 +1,204 @@
+{
+  "_meta": {
+    "descripcion": "Requisitos estructurados por programa, para el motor de elegibilidad del Flujo 2. Curado manualmente por el equipo a partir de data/orientacion/, data/web/ y data/bases/.",
+    "fecha_curado": "2026-08-06",
+    "advertencia": "Tabla orientativa. La elegibilidad final la determina PRONABEC. Los datos de Credito Talento y Credito Pro corresponden a la convocatoria 2025; las de 2026 aun no se publican.",
+    "campos_del_perfil": {
+      "edad": "entero",
+      "nivel_estudios": ["secundaria_en_curso", "secundaria_completa", "superior_en_curso"],
+      "rendimiento": ["tercio_superior", "medio_superior", "nota_minima_12", "ninguno"],
+      "condicion_socioeconomica": ["pobreza_extrema", "pobreza", "no_pobre"],
+      "condiciones_especiales": [
+        "comunidad_nativa_amazonica", "poblacion_afroperuana", "lengua_originaria",
+        "residente_vraem", "residente_huallaga", "tutela_del_estado",
+        "victima_violencia_1980_2000", "licenciado_servicio_militar",
+        "no_seleccionado_beca18", "discapacidad"
+      ]
+    },
+    "jerarquia_rendimiento": {
+      "tercio_superior": 3,
+      "medio_superior": 2,
+      "nota_minima_12": 1,
+      "ninguno": 0
+    }
+  },
+
+  "programas": [
+    {
+      "id": "beca18_ordinaria",
+      "nombre": "Beca 18 - Modalidad Ordinaria",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "Ordinaria",
+      "descripcion": "Para quienes se encuentran en situacion de pobreza o pobreza extrema segun el SISFOH del Midis.",
+      "fuente": "https://www.gob.pe/41355-beca-18-modalidad-ordinaria",
+      "requisitos": {
+        "edad_maxima": 21,
+        "nivel_estudios": ["secundaria_en_curso", "secundaria_completa"],
+        "rendimiento_minimo": "tercio_superior",
+        "condicion_socioeconomica": ["pobreza", "pobreza_extrema"],
+        "condiciones_especiales_requeridas": []
+      }
+    },
+    {
+      "id": "beca18_huallaga",
+      "nombre": "Beca 18 - Modalidad Huallaga",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "Huallaga",
+      "descripcion": "Para jovenes que viven en los distritos del ambito de la zona del Huallaga.",
+      "fuente": "https://www.gob.pe/41503-beca-18-modalidad-huallaga",
+      "requisitos": {
+        "edad_maxima": 21,
+        "nivel_estudios": ["secundaria_en_curso", "secundaria_completa"],
+        "rendimiento_minimo": "tercio_superior",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": ["residente_huallaga"]
+      }
+    },
+    {
+      "id": "beca18_vraem",
+      "nombre": "Beca 18 - Modalidad VRAEM",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "VRAEM",
+      "descripcion": "Para jovenes residentes en zonas del Valle de los rios Apurimac, Ene y Mantaro.",
+      "fuente": "https://www.gob.pe/41501-beca-18-modalidad-vraem",
+      "requisitos": {
+        "edad_maxima": 21,
+        "nivel_estudios": ["secundaria_en_curso", "secundaria_completa"],
+        "rendimiento_minimo": "tercio_superior",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": ["residente_vraem"]
+      }
+    },
+    {
+      "id": "beca18_proteccion",
+      "nombre": "Beca 18 - Modalidad Proteccion",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "Proteccion",
+      "descripcion": "Para jovenes que acrediten encontrarse o haberse encontrado en tutela del Estado durante su adolescencia, en un centro de acogida residencial, acogimiento familiar o con terceros.",
+      "fuente": "https://www.gob.pe/41504-beca-18-modalidad-proteccion",
+      "requisitos": {
+        "edad_maxima": 21,
+        "nivel_estudios": ["secundaria_en_curso", "secundaria_completa"],
+        "rendimiento_minimo": "medio_superior",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": ["tutela_del_estado"]
+      }
+    },
+    {
+      "id": "beca18_cna_pa",
+      "nombre": "Beca 18 - Modalidad CNA y PA",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "CNA y PA",
+      "descripcion": "Para talentos que pertenecen a una Comunidad Nativa Amazonica o a una Poblacion Afroperuana.",
+      "fuente": "https://www.gob.pe/41505-beca-18-modalidad-cna-y-pa",
+      "requisitos": {
+        "edad_maxima": null,
+        "nivel_estudios": ["secundaria_en_curso", "secundaria_completa"],
+        "rendimiento_minimo": "medio_superior",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": ["comunidad_nativa_amazonica", "poblacion_afroperuana"]
+      }
+    },
+    {
+      "id": "beca18_eib",
+      "nombre": "Beca 18 - Modalidad EIB",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "EIB",
+      "descripcion": "Para quienes dominen una lengua originaria elegible y quieran estudiar Educacion Intercultural Bilingue (inicial, primaria o secundaria).",
+      "fuente": "https://www.gob.pe/41506-beca-18-modalidad-eib",
+      "requisitos": {
+        "edad_maxima": null,
+        "nivel_estudios": ["secundaria_en_curso", "secundaria_completa"],
+        "rendimiento_minimo": "medio_superior",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": ["lengua_originaria"]
+      }
+    },
+    {
+      "id": "beca18_ffaa",
+      "nombre": "Beca 18 - Modalidad FF.AA.",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "FF.AA.",
+      "descripcion": "Para licenciados del Servicio Militar Voluntario que acrediten haber servido como minimo 12 meses.",
+      "fuente": "https://www.gob.pe/41507-beca-18-modalidad-ff-aa",
+      "requisitos": {
+        "edad_maxima": 30,
+        "nivel_estudios": ["secundaria_completa"],
+        "rendimiento_minimo": "medio_superior",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": ["licenciado_servicio_militar"]
+      }
+    },
+    {
+      "id": "beca18_repared",
+      "nombre": "Beca 18 - Modalidad Repared",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "Repared",
+      "descripcion": "Para victimas de la violencia ocurrida en el pais entre 1980 y 2000, inscritas en el RUV o en el Rebred.",
+      "fuente": "https://www.gob.pe/41478-beca-18-modalidad-repared",
+      "requisitos": {
+        "edad_maxima": null,
+        "nivel_estudios": ["secundaria_en_curso", "secundaria_completa"],
+        "rendimiento_minimo": "nota_minima_12",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": ["victima_violencia_1980_2000"]
+      }
+    },
+    {
+      "id": "beca_peru",
+      "nombre": "Beca Peru",
+      "programa": "Beca Peru",
+      "tipo": "beca",
+      "modalidad": null,
+      "descripcion": "Becas otorgadas por universidades e institutos privados mediante convenio con el Pronabec. Cada institucion define sus propios beneficios y requisitos adicionales.",
+      "fuente": "https://www.pronabec.gob.pe/beca-peru/",
+      "requisitos": {
+        "edad_maxima": null,
+        "nivel_estudios": ["secundaria_completa"],
+        "rendimiento_minimo": "ninguno",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": []
+      }
+    },
+    {
+      "id": "credito_talento",
+      "nombre": "Credito Talento",
+      "programa": "Credito Talento",
+      "tipo": "credito",
+      "modalidad": null,
+      "descripcion": "Credito educativo para quienes postularon a Beca 18 y resultaron 'No seleccionados'. Tasa de interes anual de 4.04 % y hasta 10 anios para devolverlo.",
+      "fuente": "https://www.pronabec.gob.pe/credito-talento/",
+      "requisitos": {
+        "edad_maxima": null,
+        "nivel_estudios": ["secundaria_completa"],
+        "rendimiento_minimo": "tercio_superior",
+        "condicion_socioeconomica": ["pobreza", "pobreza_extrema"],
+        "condiciones_especiales_requeridas": ["no_seleccionado_beca18"]
+      }
+    },
+    {
+      "id": "credito_pro",
+      "nombre": "Credito Pro",
+      "programa": "Credito Pro",
+      "tipo": "credito",
+      "modalidad": null,
+      "descripcion": "Credito educativo para estudiantes de pregrado que ya estan cursando una carrera y necesitan financiamiento para continuarla.",
+      "fuente": "https://www.pronabec.gob.pe/credito-pro/",
+      "requisitos": {
+        "edad_maxima": null,
+        "nivel_estudios": ["superior_en_curso"],
+        "rendimiento_minimo": "tercio_superior",
+        "condicion_socioeconomica": [],
+        "condiciones_especiales_requeridas": []
+      }
+    }
+  ]
+}

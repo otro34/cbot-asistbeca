@@ -1,0 +1,572 @@
+{
+  "_meta": {
+    "descripcion": "Calendario de convocatorias estructurado por etapa, para el motor de planificacion temporal del Flujo 3. Curado manualmente por el equipo a partir de las bases oficiales en data/bases/ y de las paginas de programa en data/web/.",
+    "fecha_curado": "2026-08-19",
+    "advertencia": "Fechas de la convocatoria/momento vigente al momento del curado, extraidas de las bases oficiales. PRONABEC puede modificar el cronograma mediante resolucion posterior; estas fechas no reemplazan al cronograma oficial publicado en pronabec.gob.pe.",
+    "catalogo_etapas": [
+      "postulacion",
+      "verificacion_subsanacion",
+      "asignacion_puntajes_seleccion",
+      "publicacion_resultados",
+      "aceptacion",
+      "publicacion_beneficiarios"
+    ],
+    "cobertura": "El corpus no contiene cronogramas de convocatorias 2027 de Beca 18, Beca Peru, Credito Talento ni Credito Pro: al 19 de agosto de 2026 esas convocatorias no estan publicadas. La ultima fecha registrada corresponde al limite de postulacion de la beca BCP de Aliados que Transforman."
+  },
+  "convocatorias": [
+    {
+      "id": "beca18_2026_preseleccion",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "todas",
+      "modalidades_incluidas": [
+        "Ordinaria",
+        "Proteccion",
+        "CNA",
+        "PA",
+        "EIB",
+        "FF.AA.",
+        "Huallaga",
+        "REPARED",
+        "VRAEM",
+        "BEAHD"
+      ],
+      "convocatoria_anio": 2026,
+      "momento": "Etapa de Preseleccion",
+      "vigente": true,
+      "fuente": "Beca 18 - RDE 33-2026 - Expediente tecnico y bases del concurso.pdf",
+      "etapas": [
+        {
+          "etapa": "asignacion_puntajes_seleccion",
+          "nombre_original": "Fase de Asignacion de Puntajes y Preseleccion",
+          "orden": 1,
+          "fecha_inicio": "2026-02-24",
+          "fecha_fin": "2026-02-24"
+        },
+        {
+          "etapa": "publicacion_resultados",
+          "nombre_original": "Publicacion de la Resolucion Jefatural que aprueba resultados de Preseleccion",
+          "orden": 2,
+          "fecha_inicio": "2026-02-25",
+          "fecha_fin": "2026-02-25",
+          "nota": "Hasta el 25/02/2026"
+        }
+      ]
+    },
+    {
+      "id": "beca18_2026_primer_momento",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "todas",
+      "modalidades_incluidas": [
+        "Ordinaria",
+        "Proteccion",
+        "CNA",
+        "PA",
+        "EIB",
+        "FF.AA.",
+        "Huallaga",
+        "REPARED",
+        "VRAEM",
+        "BEAHD"
+      ],
+      "convocatoria_anio": 2026,
+      "momento": "Primer momento",
+      "vigente": true,
+      "fuente": "Beca 18 - RDE 33-2026 - Expediente tecnico y bases del concurso.pdf",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Fase de Postulacion para la Seleccion",
+          "orden": 1,
+          "fecha_inicio": "2026-02-25",
+          "fecha_fin": "2026-03-06",
+          "nota": "Hasta las 23:59:59 horas"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Subsanacion de la postulacion",
+          "orden": 2,
+          "fecha_inicio": "2026-02-27",
+          "fecha_fin": "2026-03-16"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Validacion de la postulacion",
+          "orden": 3,
+          "fecha_inicio": "2026-02-27",
+          "fecha_fin": "2026-03-23"
+        },
+        {
+          "etapa": "asignacion_puntajes_seleccion",
+          "nombre_original": "Fase de Asignacion de Puntajes y Seleccion",
+          "orden": 4,
+          "fecha_inicio": "2026-03-24",
+          "fecha_fin": "2026-03-30"
+        },
+        {
+          "etapa": "publicacion_resultados",
+          "nombre_original": "Publicacion de la Resolucion Jefatural que aprueba resultados",
+          "orden": 5,
+          "fecha_inicio": "2026-03-31",
+          "fecha_fin": "2026-03-31"
+        },
+        {
+          "etapa": "aceptacion",
+          "nombre_original": "Fase de Aceptacion de la Beca",
+          "orden": 6,
+          "fecha_inicio": "2026-04-01",
+          "fecha_fin": "2026-04-07"
+        },
+        {
+          "etapa": "publicacion_beneficiarios",
+          "nombre_original": "Publicacion de la Resolucion Jefatural que aprueba la Lista de Becarios",
+          "orden": 7,
+          "fecha_inicio": "2026-04-08",
+          "fecha_fin": null,
+          "nota": "A partir del 08/04/2026, sin fecha de cierre publicada"
+        }
+      ]
+    },
+    {
+      "id": "beca18_2026_segundo_momento",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "todas",
+      "modalidades_incluidas": [
+        "Ordinaria",
+        "Proteccion",
+        "CNA",
+        "PA",
+        "EIB",
+        "FF.AA.",
+        "Huallaga",
+        "REPARED",
+        "VRAEM",
+        "BEAHD"
+      ],
+      "convocatoria_anio": 2026,
+      "momento": "Segundo momento",
+      "vigente": true,
+      "fuente": "Beca 18 - RDE 33-2026 - Expediente tecnico y bases del concurso.pdf",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Fase de Postulacion para la Seleccion",
+          "orden": 1,
+          "fecha_inicio": "2026-04-06",
+          "fecha_fin": "2026-04-27",
+          "nota": "Hasta las 23:59:59 horas"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Subsanacion de la postulacion",
+          "orden": 2,
+          "fecha_inicio": "2026-04-20",
+          "fecha_fin": "2026-05-06"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Validacion de la postulacion",
+          "orden": 3,
+          "fecha_inicio": "2026-04-20",
+          "fecha_fin": "2026-05-15"
+        },
+        {
+          "etapa": "asignacion_puntajes_seleccion",
+          "nombre_original": "Fase de Asignacion de Puntajes y Seleccion",
+          "orden": 4,
+          "fecha_inicio": "2026-05-18",
+          "fecha_fin": "2026-05-22"
+        },
+        {
+          "etapa": "publicacion_resultados",
+          "nombre_original": "Publicacion de la Resolucion Jefatural que aprueba resultados",
+          "orden": 5,
+          "fecha_inicio": "2026-05-25",
+          "fecha_fin": "2026-05-25"
+        },
+        {
+          "etapa": "aceptacion",
+          "nombre_original": "Fase de Aceptacion de la Beca",
+          "orden": 6,
+          "fecha_inicio": "2026-05-26",
+          "fecha_fin": "2026-06-01"
+        },
+        {
+          "etapa": "publicacion_beneficiarios",
+          "nombre_original": "Publicacion de la Resolucion Jefatural que aprueba la Lista de Becarios",
+          "orden": 7,
+          "fecha_inicio": "2026-06-02",
+          "fecha_fin": null,
+          "nota": "A partir del 02/06/2026, sin fecha de cierre publicada"
+        }
+      ]
+    },
+    {
+      "id": "aliados_bcp_2027",
+      "programa": "Aliados que Transforman",
+      "tipo": "beca",
+      "modalidad": "BCP",
+      "convocatoria_anio": 2027,
+      "momento": null,
+      "vigente": true,
+      "fuente": "data/web/aliados-que-transforman.md",
+      "nota": "Beca de entidad donante difundida por PRONABEC. La pagina publica solo el limite de postulacion.",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Limite de postulacion (BCP)",
+          "orden": 1,
+          "fecha_inicio": "2027-01-10",
+          "fecha_fin": "2027-01-10",
+          "nota": "La fuente publica la fecha limite, no la fecha de apertura"
+        }
+      ]
+    },
+    {
+      "id": "aliados_upc_2026",
+      "programa": "Aliados que Transforman",
+      "tipo": "beca",
+      "modalidad": "UPC",
+      "convocatoria_anio": 2026,
+      "momento": null,
+      "vigente": true,
+      "fuente": "data/web/aliados-que-transforman.md",
+      "nota": "Dirigida a postulantes no preseleccionados de Beca 18-2026.",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Limite de postulacion (UPC)",
+          "orden": 1,
+          "fecha_inicio": "2026-08-17",
+          "fecha_fin": "2026-08-17",
+          "nota": "La fuente publica la fecha limite, no la fecha de apertura"
+        }
+      ]
+    },
+    {
+      "id": "cooperacion_espana_2026",
+      "programa": "Becas de Cooperacion Internacional",
+      "tipo": "beca",
+      "modalidad": "Espana",
+      "convocatoria_anio": 2026,
+      "momento": null,
+      "vigente": true,
+      "fuente": "data/web/becas-de-cooperacion-internacional.md",
+      "nota": "Beca de difusion: PRONABEC no la subvenciona ni recibe los documentos de los postulantes.",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Limite de postulacion (Espana)",
+          "orden": 1,
+          "fecha_inicio": "2026-10-20",
+          "fecha_fin": "2026-10-20",
+          "nota": "La fuente publica la fecha limite, no la fecha de apertura"
+        }
+      ]
+    },
+    {
+      "id": "beca18_2026_cuarto_momento",
+      "programa": "Beca 18",
+      "tipo": "beca",
+      "modalidad": "todas",
+      "modalidades_incluidas": [
+        "Ordinaria",
+        "Proteccion",
+        "CNA",
+        "PA",
+        "EIB",
+        "FF.AA.",
+        "Huallaga",
+        "REPARED",
+        "VRAEM",
+        "BEAHD"
+      ],
+      "convocatoria_anio": 2026,
+      "momento": "Cuarto momento",
+      "vigente": true,
+      "fuente": "Beca 18 - RJ 2254-2026 - Bases cuarto momento.pdf",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Fase de Postulacion para la Seleccion",
+          "orden": 1,
+          "fecha_inicio": "2026-07-31",
+          "fecha_fin": "2026-08-09"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Subsanacion de la postulacion",
+          "orden": 2,
+          "fecha_inicio": "2026-08-03",
+          "fecha_fin": "2026-08-13"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Validacion de la postulacion",
+          "orden": 3,
+          "fecha_inicio": "2026-08-03",
+          "fecha_fin": "2026-08-18"
+        },
+        {
+          "etapa": "asignacion_puntajes_seleccion",
+          "nombre_original": "Fase de Asignacion de Puntajes y Seleccion",
+          "orden": 4,
+          "fecha_inicio": "2026-08-19",
+          "fecha_fin": "2026-08-21"
+        },
+        {
+          "etapa": "publicacion_resultados",
+          "nombre_original": "Publicacion de la Resolucion Jefatural que aprueba resultados",
+          "orden": 5,
+          "fecha_inicio": "2026-08-24",
+          "fecha_fin": "2026-08-24"
+        },
+        {
+          "etapa": "aceptacion",
+          "nombre_original": "Fase de Aceptacion de la Beca",
+          "orden": 6,
+          "fecha_inicio": "2026-08-25",
+          "fecha_fin": "2026-08-27"
+        },
+        {
+          "etapa": "publicacion_beneficiarios",
+          "nombre_original": "Publicacion de la Resolucion Jefatural que aprueba la Lista de Becarios",
+          "orden": 7,
+          "fecha_inicio": "2026-08-28",
+          "fecha_fin": null,
+          "nota": "A partir del 28/08/2026, sin fecha de cierre publicada"
+        }
+      ]
+    },
+    {
+      "id": "becaperu_2026_primer_momento",
+      "programa": "Beca Peru",
+      "tipo": "beca",
+      "modalidad": null,
+      "convocatoria_anio": 2026,
+      "momento": "Primer momento",
+      "vigente": true,
+      "fuente": "Beca Peru - RDE 54-2026 - Bases del concurso.pdf",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Fase de Postulacion para la Seleccion",
+          "orden": 1,
+          "fecha_inicio": "2026-04-16",
+          "fecha_fin": "2026-05-13"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Subsanacion de la postulacion",
+          "orden": 2,
+          "fecha_inicio": "2026-04-28",
+          "fecha_fin": "2026-05-20"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Validacion de la postulacion",
+          "orden": 3,
+          "fecha_inicio": "2026-04-28",
+          "fecha_fin": "2026-05-27"
+        },
+        {
+          "etapa": "asignacion_puntajes_seleccion",
+          "nombre_original": "Fase de Asignacion de Puntajes y Seleccion",
+          "orden": 4,
+          "fecha_inicio": "2026-05-28",
+          "fecha_fin": "2026-06-04"
+        },
+        {
+          "etapa": "publicacion_resultados",
+          "nombre_original": "Publicacion de Resolucion Jefatural que aprueba resultados",
+          "orden": 5,
+          "fecha_inicio": "2026-06-05",
+          "fecha_fin": "2026-06-05"
+        },
+        {
+          "etapa": "aceptacion",
+          "nombre_original": "Fase de Aceptacion de la Beca",
+          "orden": 6,
+          "fecha_inicio": "2026-06-06",
+          "fecha_fin": "2026-06-12"
+        },
+        {
+          "etapa": "publicacion_beneficiarios",
+          "nombre_original": "Publicacion de Resolucion Jefatural que aprueba la Lista de Becarios",
+          "orden": 7,
+          "fecha_inicio": "2026-06-08",
+          "fecha_fin": null,
+          "nota": "A partir del 08/06/2026, sin fecha de cierre publicada"
+        }
+      ]
+    },
+    {
+      "id": "becaperu_2026_segundo_momento",
+      "programa": "Beca Peru",
+      "tipo": "beca",
+      "modalidad": null,
+      "convocatoria_anio": 2026,
+      "momento": "Segundo momento",
+      "vigente": true,
+      "fuente": "Beca Peru - RDE 54-2026 - Bases del concurso.pdf",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Fase de Postulacion para la Seleccion",
+          "orden": 1,
+          "fecha_inicio": "2026-06-15",
+          "fecha_fin": "2026-07-08"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Subsanacion de la postulacion",
+          "orden": 2,
+          "fecha_inicio": "2026-06-23",
+          "fecha_fin": "2026-07-15"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Validacion de la postulacion",
+          "orden": 3,
+          "fecha_inicio": "2026-06-23",
+          "fecha_fin": "2026-07-22"
+        },
+        {
+          "etapa": "asignacion_puntajes_seleccion",
+          "nombre_original": "Fase de Asignacion de Puntajes y Seleccion",
+          "orden": 4,
+          "fecha_inicio": "2026-07-24",
+          "fecha_fin": "2026-08-03"
+        },
+        {
+          "etapa": "publicacion_resultados",
+          "nombre_original": "Publicacion de Resolucion Jefatural que aprueba resultados",
+          "orden": 5,
+          "fecha_inicio": "2026-08-04",
+          "fecha_fin": "2026-08-04"
+        },
+        {
+          "etapa": "aceptacion",
+          "nombre_original": "Fase de Aceptacion de la Beca",
+          "orden": 6,
+          "fecha_inicio": "2026-08-05",
+          "fecha_fin": "2026-08-11"
+        },
+        {
+          "etapa": "publicacion_beneficiarios",
+          "nombre_original": "Publicacion de Resolucion Jefatural que aprueba la Lista de Becarios",
+          "orden": 7,
+          "fecha_inicio": "2026-08-07",
+          "fecha_fin": null,
+          "nota": "A partir del 07/08/2026, sin fecha de cierre publicada"
+        }
+      ]
+    },
+    {
+      "id": "creditotalento_2025",
+      "programa": "Credito Talento",
+      "tipo": "credito",
+      "modalidad": null,
+      "convocatoria_anio": 2025,
+      "momento": null,
+      "vigente": false,
+      "fuente": "Credito Talento - RDE 54-2025 - Bases del concurso.pdf",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Etapa de postulacion electronica",
+          "orden": 1,
+          "fecha_inicio": "2025-05-30",
+          "fecha_fin": "2025-06-15"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Etapa de verificacion y subsanacion",
+          "orden": 2,
+          "fecha_inicio": "2025-06-09",
+          "fecha_fin": "2025-06-24"
+        },
+        {
+          "etapa": "publicacion_resultados",
+          "nombre_original": "Publicacion de seleccionados",
+          "orden": 3,
+          "fecha_inicio": "2025-06-25",
+          "fecha_fin": "2025-06-26"
+        },
+        {
+          "etapa": "aceptacion",
+          "nombre_original": "Aceptacion del credito",
+          "orden": 4,
+          "fecha_inicio": "2025-06-27",
+          "fecha_fin": "2025-07-03"
+        },
+        {
+          "etapa": "publicacion_beneficiarios",
+          "nombre_original": "Publicacion de beneficiarios del credito",
+          "orden": 5,
+          "fecha_inicio": null,
+          "fecha_fin": "2025-07-07",
+          "nota": "Hasta el 07/07/2025"
+        }
+      ]
+    },
+    {
+      "id": "creditopro_2025",
+      "programa": "Credito Pro",
+      "tipo": "credito",
+      "modalidad": null,
+      "convocatoria_anio": 2025,
+      "momento": null,
+      "vigente": false,
+      "fuente": "Credito Pro - RDE 45-2025 - Bases de la convocatoria.pdf",
+      "etapas": [
+        {
+          "etapa": "postulacion",
+          "nombre_original": "Etapa de Postulacion Electronica",
+          "orden": 1,
+          "fecha_inicio": "2025-05-12",
+          "fecha_fin": "2025-06-01"
+        },
+        {
+          "etapa": "verificacion_subsanacion",
+          "nombre_original": "Etapa de Verificacion y Subsanacion",
+          "orden": 2,
+          "fecha_inicio": "2025-05-16",
+          "fecha_fin": "2025-06-09"
+        },
+        {
+          "etapa": "asignacion_puntajes_seleccion",
+          "nombre_original": "Etapa de Seleccion",
+          "orden": 3,
+          "fecha_inicio": "2025-06-10",
+          "fecha_fin": "2025-06-11"
+        },
+        {
+          "etapa": "publicacion_resultados",
+          "nombre_original": "Publicacion de Seleccionados",
+          "orden": 4,
+          "fecha_inicio": "2025-06-11",
+          "fecha_fin": "2025-06-11"
+        },
+        {
+          "etapa": "aceptacion",
+          "nombre_original": "Etapa de Formalizacion de Aceptacion y Desistimiento",
+          "orden": 5,
+          "fecha_inicio": "2025-06-12",
+          "fecha_fin": "2025-06-18"
+        },
+        {
+          "etapa": "publicacion_beneficiarios",
+          "nombre_original": "Publicacion de beneficiarios adjudicados",
+          "orden": 6,
+          "fecha_inicio": null,
+          "fecha_fin": "2025-06-20",
+          "nota": "Hasta el 20/06/2025"
+        }
+      ]
+    }
+  ],
+  "programas_sin_cronograma_fijo": []
+}

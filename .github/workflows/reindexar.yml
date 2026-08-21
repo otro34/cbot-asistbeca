@@ -1,0 +1,58 @@
+name: Reindexar la base de conocimiento
+
+# Se dispara solo cuando cambia el corpus. La indexacion no invoca al modelo de
+# lenguaje, por lo que no necesita ninguna clave: los embeddings corren en local.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'asistbeca/ingesta.py'
+      - 'asistbeca/config.py'
+  workflow_dispatch:        # permite lanzarlo a mano desde la pestana Actions
+
+concurrency:
+  group: reindexar
+  cancel-in-progress: true
+
+jobs:
+  reindexar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # necesario para volver a subir el indice
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # El modelo de embeddings pesa cerca de 470 MB. Cachearlo evita descargarlo
+      # en cada ejecucion.
+      - name: Cachear el modelo de embeddings
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('requirements.txt') }}
+
+      - name: Reconstruir el indice
+        run: python scripts/reindexar.py
+
+      - name: Verificar con las metricas deterministas
+        run: python scripts/evaluar.py --offline
+
+      - name: Subir el indice si cambio
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chroma_db
+          if git diff --cached --quiet; then
+            echo "El indice no cambio. No hay nada que subir."
+          else
+            git commit -m "Reindexar la base de conocimiento tras cambios en data/"
+            git push
+          fi
