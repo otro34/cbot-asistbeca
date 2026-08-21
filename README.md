@@ -6,7 +6,7 @@ Estado peruano a través de PRONABEC. El sistema se construye sobre una arquitec
 pronabec.gob.pe, junto con las bases de concurso en PDF, se indexa en una base vectorial
 que el modelo de lenguaje consulta para generar respuestas con cita de la fuente.
 
-**Aplicación desplegada:** https://chatbot-asistbeca-20261.streamlit.app/
+**Aplicación desplegada:** https://cb-asistbeca.streamlit.app/
 
 Proyecto del curso Diseño de Chatbots Conversacional — Diplomatura en Desarrollo de
 Aplicaciones con Inteligencia Artificial.
@@ -110,7 +110,7 @@ El notebook detecta el entorno. En Colab:
 La aplicación está desplegada en Streamlit Community Cloud desde este repositorio,
 apuntando a `asistbeca/app.py`:
 
-https://chatbot-asistbeca-20261.streamlit.app/
+https://cb-asistbeca.streamlit.app/
 
 La clave se carga como secret con el nombre `GEMINI_API_KEY`.
 
